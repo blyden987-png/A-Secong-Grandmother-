@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ms. Kathy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fff8f0, #e6f0ff);
+    overflow: hidden;
+}
+
+/* FRONT SCREEN */
+
+.front {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.card {
+    background: white;
+    width: 90%;
+    max-width: 420px;
+    padding: 60px 35px;
+    border-radius: 25px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+    animation: fadeIn 2s ease;
+}
+
+.title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    color: #4a6fa5;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+button {
+    padding: 14px 30px;
+    border: none;
+    background-color: #4a6fa5;
+    color: white;
+    border-radius: 30px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #3a5a87;
+}
+
+/* HEART TRANSITION */
+
+.heart-screen {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    background: #e6f0ff;
+}
+
+.heart {
+    font-size: 70px;
+    animation: expandFade 2s ease forwards;
+}
+
+@keyframes expandFade {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(20); opacity: 0; }
+}
+
+/* SECOND SCREEN */
+
+.second {
+    display: none;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 60px 25px;
+    text-align: center;
+    animation: fadeIn 2s ease;
+}
+
+.message-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+    color: #4a6fa5;
+    margin-bottom: 20px;
+}
+
+.message {
+    font-size: 17px;
+    line-height: 2;
+    color: #444;
+    max-width: 600px;
+    margin: auto;
+}
+
+.love-line {
+    margin-top: 25px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #4a6fa5;
+    opacity: 0;
+    animation: fadeLove 3s ease forwards;
+    animation-delay: 2s;
+}
+
+.signature {
+    margin-top: 35px;
+    font-weight: bold;
+    color: #4a6fa5;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeLove {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FRONT -->
+<div class="front" id="front">
+    <div class="card">
+        <div class="title">To Someone Truly Special</div>
+        <div class="subtitle">
+            A Friend I Cherish, Family in My Heart
+        </div>
+        <button onclick="openHeart()">Open My Gratitude</button>
+    </div>
+</div>
+
+<!-- HEART TRANSITION -->
+<div class="heart-screen" id="heartScreen">
+    <div class="heart">❤️</div>
+</div>
+
+<!-- SECOND PAGE -->
+<div class="second" id="second">
+
+    <div class="message-title">Happy Valentine’s Day 🌹🌸🌷</div>
+
+    <div class="message">
+        Ms. Kathy,  
+        I want to sincerely thank you for always being there for me. Your kindness, generosity, and steady support mean more than words can fully explain. You step into my life during difficult moments without hesitation, and that kind of heart is rare and truly beautiful. I never take your help lightly, and I deeply respect the care you consistently show me. You are not only an amazing friend, but someone I genuinely consider family. Thank you for believing in me, encouraging me, and reminding me that I am never alone.
+    </div>
+
+    <div class="love-line">
+        I love you, and I appreciate you more than you will ever truly know. ❤️
+    </div>
+
+    <div class="signature">
+        — With Love & Gratitude Always
+    </div>
+
+</div>
+
+<script>
+function openHeart() {
+    document.getElementById("front").style.display = "none";
+    document.getElementById("heartScreen").style.display = "flex";
+
+    setTimeout(function(){
+        document.getElementById("heartScreen").style.display = "none";
+        document.getElementById("second").style.display = "block";
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
